@@ -1,0 +1,54 @@
+---
+import Landing from "../components/Landing.astro";
+import StarPicker from "../components/StarPicker.astro";
+import LetterForm from "../components/LetterForm.astro";
+import Success from "../components/Success.astro";
+import LetterList from "../components/LetterList.astro";
+import GravityStars from "../components/ui/gravity-stars";
+import "../styles/tailwind.css";
+import "../styles/global.css";
+
+export const prerender = true;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Send an anonymous letter to a star with Cosmic Letter."
+    />
+    <title>Cosmic Letter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <GravityStars
+      client:load
+      className="pointer-events-none fixed inset-0 z-0"
+      color="#ddd6fe"
+      count={200}
+      connectDistance={120}
+      tint={0.35}
+      pointerTarget="window"
+    />
+    <div class="pulse" id="pulse" aria-hidden="true"></div>
+    <main class="shell">
+      <Landing />
+      <StarPicker />
+      <LetterForm />
+      <Success />
+      <LetterList />
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+    <script>
+      import "../scripts/app.ts";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "cosmic-letter",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "astro dev",
+    "dev:fullstack": "concurrently -k -n web,api -c lime,cyan \"astro dev\" \"npm run dev -w cosmic-letter-backend\"",
+    "dev:backend": "npm run dev -w cosmic-letter-backend",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "npm test -w @cosmic-letter/shared && vitest run",
+    "start:backend": "npm start -w cosmic-letter-backend",
+    "deploy": "npx vercel --prod"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/vercel": "^9.0.5",
+    "@cosmic-letter/shared": "*",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.12.0",
+    "clsx": "^2.1.1",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "concurrently": "^9.2.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.DS_Store
+.env
+.env.*
+!.env.example
+backend/node_modules/
+backend/dist/
+backend/data/letters.json
+.vercel

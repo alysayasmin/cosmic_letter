@@ -1,0 +1,367 @@
+:root {
+  --bg-deep: #120818;
+  --bg-mid: #1c1028;
+  --amethyst: #a78bfa;
+  --amethyst-soft: #c4b5fd;
+  --amethyst-deep: #7c3aed;
+  --text: #f5f3ff;
+  --text-muted: #ddd6fe;
+  --danger: #fca5a5;
+  --focus: #ddd6fe;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --radius: 0.75rem;
+  --btn-min-h: 48px;
+  --body-size: 1.125rem;
+  --h1-size: clamp(2.25rem, 6vw, 3rem);
+  --max-w: 40rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  color: var(--text);
+  /* Stars are drawn by the GravityStars canvas layer (src/components/ui). */
+  background:
+    linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #160b22 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 0%,
+    rgba(124, 58, 237, 0.18),
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--amethyst-soft);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, var(--max-w));
+  margin: 0 auto;
+  padding: var(--space-4) 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.step[hidden] {
+  display: none !important;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--h1-size);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 var(--space-2);
+  color: var(--amethyst-soft);
+}
+
+.lede {
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  max-width: 28ch;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+  line-height: 1.15;
+}
+
+.sub {
+  margin: 0 0 var(--space-3);
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.btn {
+  appearance: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  min-height: var(--btn-min-h);
+  padding: 0.75rem 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--amethyst);
+  color: #1a0b2e;
+}
+
+.btn-primary:not(:disabled):hover {
+  background: var(--amethyst-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(167, 139, 250, 0.5);
+  color: var(--text);
+}
+
+.btn-ghost:not(:disabled):hover {
+  border-color: var(--amethyst-soft);
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.star-grid {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.star-option {
+  position: relative;
+}
+
+.star-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.star-option label {
+  display: block;
+  padding: var(--space-3);
+  border: 2px solid rgba(167, 139, 250, 0.3);
+  border-radius: var(--radius);
+  background: rgba(18, 8, 24, 0.5);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.star-option input:checked + label {
+  border-color: var(--amethyst);
+  background: rgba(124, 58, 237, 0.16);
+}
+
+.star-option input:focus-visible + label {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.star-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.star-tagline {
+  display: block;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.letter-panel {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.letter-panel label {
+  font-weight: 700;
+}
+
+.letter-panel textarea {
+  width: 100%;
+  min-height: 12rem;
+  resize: vertical;
+  border: 2px solid rgba(167, 139, 250, 0.4);
+  border-radius: var(--radius);
+  background: rgba(18, 8, 24, 0.55);
+  padding: var(--space-2);
+  line-height: 1.55;
+}
+
+.char-count {
+  color: var(--text-muted);
+  font-size: 1rem;
+  text-align: right;
+}
+
+.letter-card {
+  padding: var(--space-3);
+  border: 2px solid rgba(167, 139, 250, 0.4);
+  border-radius: var(--radius);
+  background: rgba(18, 8, 24, 0.55);
+  white-space: pre-wrap;
+}
+
+.letter-card.is-sending {
+  animation: release 1.5s ease forwards;
+}
+
+@keyframes release {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.96);
+  }
+}
+
+.pulse {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(167, 139, 250, 0.3),
+    transparent 55%
+  );
+  z-index: 0;
+}
+
+.pulse.is-active {
+  animation: pulse 1.5s ease;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.status {
+  min-height: 1.5em;
+  margin: var(--space-2) 0 0;
+  color: var(--danger);
+}
+
+.status[data-tone="ok"] {
+  color: var(--amethyst-soft);
+}
+
+.letter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.letter-item {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.letter-item:first-child {
+  padding-top: 0;
+}
+
+.letter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.letter-meta strong {
+  color: var(--amethyst-soft);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,8 @@
+/*
+ * Tailwind without Preflight: the app's own reset lives in global.css, so only
+ * the theme tokens and utilities are pulled in (used by shadcn-style components
+ * under src/components/ui).
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);

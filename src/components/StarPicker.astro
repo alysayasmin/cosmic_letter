@@ -1,0 +1,36 @@
+---
+import { STARS } from "../lib/stars";
+---
+
+<section class="step" data-step="pick" hidden>
+  <h2 class="heading">Choose a destination</h2>
+  <p class="sub">Pick the star that will carry your letter.</p>
+  <ul class="star-grid" role="list">
+    {
+      STARS.map((star) => (
+        <li class="star-option">
+          <input
+            type="radio"
+            name="star"
+            id={`star-${star.id}`}
+            value={star.id}
+          />
+          <label for={`star-${star.id}`}>
+            <span class="star-name">{star.name}</span>
+            <span class="star-tagline">{star.tagline}</span>
+          </label>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="actions">
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-action="to-write"
+      disabled
+    >
+      Continue
+    </button>
+  </div>
+</section>

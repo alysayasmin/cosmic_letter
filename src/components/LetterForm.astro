@@ -1,0 +1,32 @@
+---
+import { MAX_LETTER_LENGTH } from "../lib/letters";
+---
+
+<section class="step" data-step="write" hidden>
+  <h2 class="heading">Write your letter</h2>
+  <p class="sub">No name. No return address.</p>
+  <div class="letter-panel">
+    <label for="letter-body">Your anonymous letter</label>
+    <textarea
+      id="letter-body"
+      name="letter-body"
+      maxlength={MAX_LETTER_LENGTH}
+      rows="8"
+      placeholder="Dear cosmos…"
+    ></textarea>
+    <div class="char-count" id="char-count" aria-live="polite">
+      0 / {MAX_LETTER_LENGTH}
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn btn-primary" data-action="send" disabled>
+      Release to the stars
+    </button>
+  </div>
+</section>
+
+<section class="step" data-step="sending" hidden>
+  <h2 class="heading">Releasing…</h2>
+  <p class="sub">Your letter leaves the page behind.</p>
+  <div class="letter-card" id="sending-card"></div>
+</section>
